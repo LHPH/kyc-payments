@@ -22,6 +22,12 @@ kyc-config:
       host: localhost
       port: 9200
       timeout: 15000
+  ftp:
+    payment-agreement:
+      cron: "0 */1 * * * *"
+      path: /home/kyc/shared/payments
+      processed-path: /home/kyc/shared/payments/processed
+      failed-path: /home/kyc/shared/payments/failed
 
 service:
   url: http://localhost:9008/kyc/soap/KYCPayments

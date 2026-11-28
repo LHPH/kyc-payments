@@ -37,7 +37,15 @@ public final class AppConstants {
     public static final String ERROR_CODE_006 = "006";
     public static final String ERROR_CODE_007 = "007";
     public static final String ERROR_CODE_008 = "008";
+    public static final String ERROR_CODE_009 = "009";
 
     public static final String KYC_CARD_PAYMENT_REQ_CHANNEL = "kycCardPaymentReqChannel";
+    public static final String KYC_FILE_PAYMENT_ERROR_CHANNEL = "kycFilePaymentErrorChannel";
+
+    public static final int FILE_PAYMENT_REFERENCE_INDEX = 0;
+    public static final int FILE_PAYMENT_AMOUNT_INDEX = 1;
+    public static final int FILE_PAYMENT_CONCEPT_INDEX = 2;
+    public static final int FILE_PAYMENT_DATE_INDEX = 3;
+
     private AppConstants(){}
 }

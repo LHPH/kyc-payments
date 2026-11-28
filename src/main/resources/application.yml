@@ -60,3 +60,7 @@ kyc-messages:
         code: KYC-PAYMENTS-008
         message: The bill to be paid cannot be processed
         type: ERROR
+      "009":
+        code: KYC-PAYMENTS-009
+        message: The payment file is invalid
+        type: ERROR
