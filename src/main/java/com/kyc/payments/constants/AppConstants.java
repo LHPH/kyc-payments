@@ -5,30 +5,6 @@ public final class AppConstants {
     public static final String NAME_SPACE_PAYMENTS_URI = "http://kyc-payments.com/PaymentTypes";
     public static final String NAME_SPACE_HEADER_URI = "http://kyc-payments.com/HeaderTypes";
 
-    public static String ERROR_CODE_01 ="E01";
-    public static String ERROR_DESC_01 = "Ocurrio un error inesperado en la aplicacion.";
-
-    public static String ERROR_CODE_02 ="E02";
-    public static String ERROR_DESC_02 = "No se pudo autenticar al usuario.";
-
-    public static String ERROR_CODE_03 ="E03";
-    public static String ERROR_DESC_03 = "El cargo ya ha sido pagado.";
-
-    public static String ERROR_CODE_04 ="E04";
-    public static String ERROR_DESC_04 = "No existe informacion del cargo con la referencia ingresada.";
-
-    public static String ERROR_CODE_05 ="E05";
-    public static String ERROR_DESC_05 = "No existe informacion del estatus del pago ingresado.";
-
-    public static String ERROR_CODE_06 ="E06";
-    public static String ERROR_DESC_06 = "No existe informacion del pago ingresado.";
-
-    public static String ERROR_CODE_07 = "E07";
-    public static String ERROR_DESC_07 = "La entidad bancaria ingresada no existe o no esta autorizada.";
-
-    public static String ERROR_CODE_08 = "E08";
-    public static String ERROR_DESC_08 = "No se pudo efectuar el pago.";
-
     public static final String ERROR_CODE_001 = "001";
     public static final String ERROR_CODE_002 = "002";
     public static final String ERROR_CODE_003 = "003";
@@ -46,6 +22,14 @@ public final class AppConstants {
     public static final int FILE_PAYMENT_AMOUNT_INDEX = 1;
     public static final int FILE_PAYMENT_CONCEPT_INDEX = 2;
     public static final int FILE_PAYMENT_DATE_INDEX = 3;
+
+    public static final String SUCCESS = "SUCCESS";
+
+    public static final String MESSAGE_HEADER_FILE_TOTAL_RECORDS = "message_header_file_total_records";
+    public static final String MESSAGE_HEADER_FILE_PROCESSED_RECORDS = "message_header_file_processed_records";
+    public static final String MESSAGE_HEADER_RECORD_STATUS = "message_header_record_status";
+    public static final String MESSAGE_HEADER_FILE_STATUS = "message_header_file_status";
+    public static final String MESSAGE_HEADER_FILE_DETAIL_STATUS = "message_header_file_detail_status";
 
     private AppConstants(){}
 }

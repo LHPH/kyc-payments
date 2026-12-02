@@ -8,6 +8,7 @@ import com.kyc.core.validation.model.InputData;
 import com.kyc.core.validation.model.RuleValidation;
 import com.kyc.payments.ftp.model.FilePaymentData;
 import com.kyc.payments.ftp.model.FilePaymentDataWrapper;
+import com.kyc.payments.ftp.util.FilePaymentProcessingStatus;
 import com.kyc.payments.ftp.util.FilePaymentUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.integration.core.GenericHandler;
 import org.springframework.integration.file.FileHeaders;
 import org.springframework.messaging.MessageHeaders;
+import org.springframework.messaging.support.MessageBuilder;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,6 +26,8 @@ import static com.kyc.payments.constants.AppConstants.FILE_PAYMENT_AMOUNT_INDEX;
 import static com.kyc.payments.constants.AppConstants.FILE_PAYMENT_CONCEPT_INDEX;
 import static com.kyc.payments.constants.AppConstants.FILE_PAYMENT_DATE_INDEX;
 import static com.kyc.payments.constants.AppConstants.FILE_PAYMENT_REFERENCE_INDEX;
+import static com.kyc.payments.constants.AppConstants.MESSAGE_HEADER_FILE_STATUS;
+import static com.kyc.payments.constants.AppConstants.MESSAGE_HEADER_FILE_TOTAL_RECORDS;
 
 
 @Slf4j
@@ -45,7 +49,11 @@ public class ValidateFileHandler implements GenericHandler<String> {
                 .distinct()
                 .collect(Collectors.toList());
 
-        return new FilePaymentDataWrapper(fileName, lines);
+        return MessageBuilder.withPayload(new FilePaymentDataWrapper(fileName, lines))
+                .copyHeaders(headers)
+                .setHeader(MESSAGE_HEADER_FILE_TOTAL_RECORDS,lines.size())
+                .setHeader(MESSAGE_HEADER_FILE_STATUS, FilePaymentProcessingStatus.READING_READ)
+                .build();
     }
 
     private FilePaymentData mapLine(String line) {
