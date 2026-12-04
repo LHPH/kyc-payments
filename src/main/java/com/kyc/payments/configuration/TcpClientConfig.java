@@ -4,6 +4,7 @@ import com.kyc.core.util.IntegrationUtil;
 import com.kyc.payments.configuration.properties.TcpServerData;
 import com.kyc.payments.configuration.properties.TcpServerProperties;
 import com.kyc.payments.tcp.transformers.CardPaymentLayoutTransformer;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.config.EnableIntegration;
@@ -11,7 +12,9 @@ import org.springframework.integration.dsl.IntegrationFlow;
 import org.springframework.integration.dsl.Transformers;
 import org.springframework.integration.ip.dsl.Tcp;
 import org.springframework.integration.ip.tcp.connection.AbstractClientConnectionFactory;
+import org.springframework.integration.ip.tcp.connection.DefaultTcpNetSocketFactorySupport;
 import org.springframework.integration.ip.tcp.connection.TcpNetClientConnectionFactory;
+import org.springframework.integration.ip.tcp.connection.TcpSocketFactorySupport;
 import org.springframework.integration.ip.tcp.serializer.TcpCodecs;
 
 import static com.kyc.payments.constants.AppConstants.KYC_CARD_PAYMENT_REQ_CHANNEL;
@@ -21,7 +24,9 @@ import static com.kyc.payments.constants.AppConstants.KYC_CARD_PAYMENT_REQ_CHANN
 public class TcpClientConfig {
 
     @Bean
-    public TcpNetClientConnectionFactory clientConnectionFactory(TcpServerProperties tcpServerProperties) {
+    public TcpNetClientConnectionFactory clientConnectionFactory(
+            TcpServerProperties tcpServerProperties,
+            ObjectProvider<TcpSocketFactorySupport> objectProvider) {
 
         TcpServerData  tcpServerData = tcpServerProperties.getCardPaymentProcessor();
         TcpNetClientConnectionFactory factory = new TcpNetClientConnectionFactory(tcpServerData.getHost(),tcpServerData.getPort());
@@ -29,6 +34,9 @@ public class TcpClientConfig {
         factory.setDeserializer(TcpCodecs.crlf());
         factory.setConnectTimeout(tcpServerData.getTimeout());
         factory.setSingleUse(false);
+
+        factory.setTcpSocketFactorySupport(objectProvider.getIfAvailable(DefaultTcpNetSocketFactorySupport::new));
+
         return factory;
     }
 

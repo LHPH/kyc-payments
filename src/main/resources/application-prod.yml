@@ -15,6 +15,21 @@ spring:
           use_jdbc_metadata_defaults: false
         format_sql: true
     database-platform: org.hibernate.dialect.PostgreSQLDialect
+  ssl:
+    bundle:
+      jks:
+        kyc-bundle:
+          key:
+            alias: ${kyc.config.keystore.backbone.alias}
+            password: ${kyc.config.keystore.backbone.secret}
+          truststore:
+            location: ${kyc.config.keystore.backbone.path}
+            password: ${kyc.config.keystore.backbone.secret}
+            type: PKCS12
+          keystore:
+            location: ${kyc.config.keystore.backbone.path}
+            password: ${kyc.config.keystore.backbone.secret}
+            type: PKCS12
 
 
 kyc-config:
