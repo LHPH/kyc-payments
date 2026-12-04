@@ -23,8 +23,8 @@ public class FileArchiverService {
 
         try{
             Path targetPath = targetDir.resolve(originalFile.getName());
-            Files.copy(originalFile.toPath(),targetPath, StandardCopyOption.REPLACE_EXISTING);
-            log.info("copy successful = {}", targetPath);
+            Files.move(originalFile.toPath(),targetPath, StandardCopyOption.REPLACE_EXISTING);
+            log.info("moving successful = {}", targetPath);
         }
         catch(Exception ex){
             log.error(ex.getMessage(),ex);

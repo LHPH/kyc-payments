@@ -14,6 +14,7 @@ public final class AppConstants {
     public static final String ERROR_CODE_007 = "007";
     public static final String ERROR_CODE_008 = "008";
     public static final String ERROR_CODE_009 = "009";
+    public static final String ERROR_CODE_010 = "010";
 
     public static final String KYC_CARD_PAYMENT_REQ_CHANNEL = "kycCardPaymentReqChannel";
     public static final String KYC_FILE_PAYMENT_ERROR_CHANNEL = "kycFilePaymentErrorChannel";
@@ -30,6 +31,16 @@ public final class AppConstants {
     public static final String MESSAGE_HEADER_RECORD_STATUS = "message_header_record_status";
     public static final String MESSAGE_HEADER_FILE_STATUS = "message_header_file_status";
     public static final String MESSAGE_HEADER_FILE_DETAIL_STATUS = "message_header_file_detail_status";
+
+    public static final String FILE_REFERENCE_APP = "FILE_REFERENCE_APP";
+    public static final String FILE_REFERENCE_ID_BILL = "FILE_REFERENCE_ID_BILL";
+    public static final String FILE_REFERENCE_DATE =  "FILE_REFERENCE_DATE";
+    public static final String FILE_REFERENCE_VERIFIED_DIGITS = "FILE_REFERENCE_VERIFIED_DIGITS";
+
+    public static final int FILE_REFERENCE_APP_INDEX_LIMIT = 3;
+    public static final int FILE_REFERENCE_ID_BILL_INDEX_LIMIT = 13;
+    public static final int FILE_REFERENCE_DATE_INDEX_LIMIT = 19;
+    public static final int FILE_REFERENCE_VERIFIED_DIGITS_INDEX_LIMIT = 21;
 
     private AppConstants(){}
 }

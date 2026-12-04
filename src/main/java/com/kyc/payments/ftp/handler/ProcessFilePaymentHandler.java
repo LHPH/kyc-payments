@@ -1,9 +1,11 @@
 package com.kyc.payments.ftp.handler;
 
 import com.kyc.core.constants.IntegrationConstants;
+import com.kyc.core.exception.KycSoapException;
 import com.kyc.payments.ftp.model.FilePaymentData;
 import com.kyc.payments.ftp.model.FilePaymentDataWrapper;
 import com.kyc.payments.ftp.util.FilePaymentProcessingStatus;
+import com.kyc.payments.services.ApplyPaymentAgreementService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -15,6 +17,8 @@ import org.springframework.messaging.support.MessageBuilder;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static com.kyc.payments.constants.AppConstants.ERROR_CODE_007;
+import static com.kyc.payments.constants.AppConstants.ERROR_CODE_008;
 import static com.kyc.payments.constants.AppConstants.MESSAGE_HEADER_FILE_DETAIL_STATUS;
 import static com.kyc.payments.constants.AppConstants.MESSAGE_HEADER_FILE_PROCESSED_RECORDS;
 import static com.kyc.payments.constants.AppConstants.MESSAGE_HEADER_FILE_STATUS;
@@ -26,6 +30,8 @@ import static com.kyc.payments.constants.AppConstants.SUCCESS;
 @RequiredArgsConstructor
 public class ProcessFilePaymentHandler implements GenericHandler<FilePaymentData> {
 
+    private final ApplyPaymentAgreementService applyPaymentAgreementService;
+
     @Override
     public @Nullable Object handle(FilePaymentData payload, MessageHeaders headers) {
 
@@ -33,15 +39,19 @@ public class ProcessFilePaymentHandler implements GenericHandler<FilePaymentData
 
         String recordStatus = SUCCESS;
         try{
+
+            applyPaymentAgreementService.executePaymentAgreement(payload);
             AtomicInteger counter = headers.get(MESSAGE_HEADER_FILE_PROCESSED_RECORDS,AtomicInteger.class);
             if(counter!=null){
                 counter.incrementAndGet();
             }
         }
-        catch (Exception e){
-
-            recordStatus = ExceptionUtils.getStackTrace(e);
-            //throw new RuntimeException(e);
+        catch(KycSoapException ex){
+            String code = ex.getErrorData().getCode();
+            recordStatus = switch (code) {
+                case ERROR_CODE_007, ERROR_CODE_008 -> ExceptionUtils.getStackTrace(ex);
+                default -> throw ex;
+            };
         }
 
         return MessageBuilder.withPayload(IntegrationConstants.ACK_SUCCESS_CODE)

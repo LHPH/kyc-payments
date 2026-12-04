@@ -11,6 +11,7 @@ import com.kyc.payments.ftp.handler.FilePaymentLogHandler;
 import com.kyc.payments.ftp.handler.ProcessFilePaymentHandler;
 import com.kyc.payments.ftp.handler.ValidateFileHandler;
 import com.kyc.payments.ftp.model.FilePaymentDataWrapper;
+import com.kyc.payments.services.ApplyPaymentAgreementService;
 import com.kyc.payments.services.FileArchiverService;
 import com.kyc.payments.services.FilePaymentLogService;
 import org.springframework.context.annotation.Bean;
@@ -56,8 +57,8 @@ public class FtpFilePollingConfig {
     }
 
     @Bean
-    public ProcessFilePaymentHandler processFilePaymentHandler(){
-        return new ProcessFilePaymentHandler();
+    public ProcessFilePaymentHandler processFilePaymentHandler(ApplyPaymentAgreementService applyPaymentAgreementService){
+        return new ProcessFilePaymentHandler(applyPaymentAgreementService);
     }
 
     @Bean(name = "successfulFileArchiveHandler")
