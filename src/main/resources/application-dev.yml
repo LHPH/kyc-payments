@@ -42,3 +42,6 @@ logging:
     org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
     org.springframework.ws.server.MessageTracing.sent: TRACE
     org.springframework.ws.server.MessageTracing.received: TRACE
+    org.springframework.integration.channel: INFO
+    org.springframework.integration.handler: INFO
+    org.springframework.integration.messaging: INFO

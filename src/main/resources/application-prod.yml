@@ -19,7 +19,18 @@ spring:
 
 kyc-config:
   services:
-    kyc-users: http://192.168.100.61:9004
+    kyc-users: ${kyc-config.hostname}:9004
+  tcp:
+    card-payment-processor:
+      host: ${kyc-config.tcp.card-payment-processor.host}
+      port: ${kyc-config.tcp.card-payment-processor.port}
+      timeout: 15000
+  ftp:
+    payment-agreement:
+      cron: "0 */15 * * * *"
+      path: /opt/kyc/shared/payments
+      processed-path: /opt/kyc/shared/payments/processed
+      failed-path: /opt/kyc/shared/payments/failed
 
 logging:
   file:
@@ -38,3 +49,6 @@ logging:
     org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
     org.springframework.ws.server.MessageTracing.sent: INFO
     org.springframework.ws.server.MessageTracing.received: INFO
+    org.springframework.integration.channel: INFO
+    org.springframework.integration.handler: INFO
+    org.springframework.integration.messaging: INFO
