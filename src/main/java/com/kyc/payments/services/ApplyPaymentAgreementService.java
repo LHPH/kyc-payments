@@ -1,7 +1,6 @@
 package com.kyc.payments.services;
 
 import com.kyc.core.exception.KycException;
-import com.kyc.core.exception.KycSoapException;
 import com.kyc.core.model.MessageData;
 import com.kyc.core.properties.KycMessages;
 import com.kyc.payments.entity.KycCustomerBillControl;

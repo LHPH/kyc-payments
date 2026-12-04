@@ -3,7 +3,6 @@ package com.kyc.payments.configuration;
 import com.kyc.core.util.IntegrationUtil;
 import com.kyc.payments.configuration.properties.TcpServerData;
 import com.kyc.payments.configuration.properties.TcpServerProperties;
-import com.kyc.payments.tcp.gateway.CreditCardGateway;
 import com.kyc.payments.tcp.transformers.CardPaymentLayoutTransformer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

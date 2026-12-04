@@ -20,7 +20,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.ws.soap.server.endpoint.SoapFaultDefinition;
 
-
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_002;
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_004;
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_006;

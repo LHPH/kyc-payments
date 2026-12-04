@@ -7,7 +7,6 @@ import com.kyc.core.properties.KycMessages;
 import com.kyc.core.security.SecureKycUser;
 import com.kyc.payments.entity.KycPayment;
 import com.kyc.payments.enums.PaymentStatusEnum;
-import com.kyc.payments.helpers.PaymentHelper;
 import com.kyc.payments.mappers.PaymentMapper;
 import com.kyc.payments.repositories.KycPaymentRepository;
 import com.kyc.payments.ws.coretypes.HistoricalPaymentCriteria;
