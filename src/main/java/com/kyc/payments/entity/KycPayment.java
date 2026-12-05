@@ -11,6 +11,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnTransformer;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -39,6 +40,7 @@ public class KycPayment {
     private String motive;
 
     @Column(name = "ACCOUNT")
+    @ColumnTransformer(read = "SP_KYC_DECRYPT(account)", write = "SP_KYC_ENCRYPT(?)")
     private String account;
 
     @Column(name = "REFERENCE")

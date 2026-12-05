@@ -10,6 +10,7 @@ import com.kyc.payments.repositories.KycCustomerPaymentMethodRepository;
 import com.kyc.payments.ws.paymenttypes.GetCustomerPaymentMethodResponse;
 import com.kyc.payments.ws.paymenttypes.UpdateCustomerPaymentMethodRequest;
 import com.kyc.payments.ws.paymenttypes.UpdateCustomerPaymentMethodResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.Authentication;
@@ -22,9 +23,9 @@ import java.util.Optional;
 
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_005;
 
+@Slf4j
 @Service
 public class CustomerPaymentMethodService {
-
 
     @Autowired
     private KycCustomerPaymentMethodRepository repository;
@@ -46,24 +47,32 @@ public class CustomerPaymentMethodService {
            SecureKycUser user = (SecureKycUser) auth.getDetails();
 
            Long id = user.getId();
+           log.info("Saving payment method for user {}",id);
            Long idCustomer = userHandlingService.getIdCustomer(user);
 
-           Optional<KycCustomerPaymentMethod> opMethod = repository.findByIdCustomerAndIdPaymentMethod(idCustomer,req.getPaymentMethod().getMethod());
+           Optional<KycCustomerPaymentMethod> opMethod = Optional.ofNullable(req.getPaymentMethod().getId())
+                   .flatMap(idCustomerPaymentMethod -> repository.findByIdAndIdCustomer(idCustomerPaymentMethod, idCustomer));
 
            KycCustomerPaymentMethod method;
+           String resultOperation;
            if(opMethod.isPresent()){
 
                method = opMethod.get();
+               log.info("Updating method with id {}",method.getId());
                mapper.toUpdateEntity(method,req.getPaymentMethod());
+               resultOperation = "SUCCESS UPDATING CUSTOMER PAYMENT METHOD";
            }
            else{
+               log.info("Creating new payment method for customer {}",id);
                method = mapper.toEntity(req.getPaymentMethod(),idCustomer);
+               resultOperation = "SUCCESS SAVING CUSTOMER PAYMENT METHOD";
            }
 
            KycCustomerPaymentMethod result = repository.save(method);
+           log.info("Saving/Updating was successful for method with id {}",result.getId());
 
            UpdateCustomerPaymentMethodResponse response = new UpdateCustomerPaymentMethodResponse();
-           response.setMessage("SUCCESS SAVING CUSTOMER PAYMENT METHOD");
+           response.setMessage(resultOperation);
 
            return response;
        }
@@ -86,6 +95,7 @@ public class CustomerPaymentMethodService {
            SecureKycUser user = (SecureKycUser) auth.getDetails();
 
            Long id = user.getId();
+           log.info("Getting customer payment methods for user {}",id);
            Long idCustomer  = userHandlingService.getIdCustomer(user);
 
            List<KycCustomerPaymentMethod> result = repository.findAllCustomerPaymentMethod(idCustomer);

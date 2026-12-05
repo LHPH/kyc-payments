@@ -8,6 +8,7 @@ import com.kyc.payments.entity.KycPayment;
 import com.kyc.payments.enums.PaymentStatusEnum;
 import com.kyc.payments.enums.TransactionStatusEnum;
 import com.kyc.payments.ftp.model.FilePaymentData;
+import com.kyc.payments.helpers.PaymentHelper;
 import com.kyc.payments.mappers.PaymentMapper;
 import com.kyc.payments.ws.coretypes.PaymentData;
 import lombok.extern.slf4j.Slf4j;
@@ -24,12 +25,19 @@ public class ApplyPaymentAgreementService {
 
     @Autowired
     private PaymentMapper paymentMapper;
+
     @Autowired
     private RecordPaymentService recordPaymentService;
+
     @Autowired
     private BillService billService;
+
     @Autowired
     private UserHandlingService userHandlingService;
+
+    @Autowired
+    private PaymentHelper paymentHelper;
+
     @Autowired
     private KycMessages kycMessages;
 
@@ -43,20 +51,21 @@ public class ApplyPaymentAgreementService {
 
         try{
 
-            Double amount = filePaymentData.getAmount();
-            Double amountToPay = billControl.getTotalAmount();
+            boolean enoughAmountToBePaid = paymentHelper.isEnoughAmountToBePaid(paymentData, billControl);
+
             Long idCustomer = billControl.getIdCustomer();
             PaymentStatusEnum paymentStatusEnum;
             LocalDateTime datePayment = filePaymentData.getDate();
             TransactionStatusEnum transactionStatusEnum;
 
-            if(amount<amountToPay){
-                paymentStatusEnum = PaymentStatusEnum.REJECTED;
-                transactionStatusEnum = TransactionStatusEnum.DECLINED;
-            }
-            else{
+            if(enoughAmountToBePaid){
+
                 paymentStatusEnum = PaymentStatusEnum.PAID;
                 transactionStatusEnum = TransactionStatusEnum.APPROVED;
+            }
+            else{
+                paymentStatusEnum = PaymentStatusEnum.REJECTED;
+                transactionStatusEnum = TransactionStatusEnum.DECLINED;
             }
 
             KycPayment kycPayment = paymentMapper.agreementPayment(paymentData,id,idCustomer,paymentStatusEnum.getId(),datePayment);

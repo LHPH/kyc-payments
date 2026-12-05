@@ -15,6 +15,7 @@ public final class AppConstants {
     public static final String ERROR_CODE_008 = "008";
     public static final String ERROR_CODE_009 = "009";
     public static final String ERROR_CODE_010 = "010";
+    public static final String ERROR_CODE_011 = "011";
 
     public static final String KYC_CARD_PAYMENT_REQ_CHANNEL = "kycCardPaymentReqChannel";
     public static final String KYC_FILE_PAYMENT_ERROR_CHANNEL = "kycFilePaymentErrorChannel";

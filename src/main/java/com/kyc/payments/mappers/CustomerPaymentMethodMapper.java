@@ -33,6 +33,7 @@ public interface CustomerPaymentMethodMapper {
     void toUpdateEntity(@MappingTarget KycCustomerPaymentMethod target, CustomerPaymentMethod source);
 
     @Mappings({
+            @Mapping(target = "id",source = "source.id"),
             @Mapping(target = "method",source = "source.idPaymentMethod"),
             @Mapping(target = "account",source = "source",qualifiedByName = "maskAccount"),
             @Mapping(target = "directDebit",source = "source.directDebit"),

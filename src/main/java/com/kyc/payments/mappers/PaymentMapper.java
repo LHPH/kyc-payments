@@ -1,5 +1,6 @@
 package com.kyc.payments.mappers;
 
+import com.kyc.core.util.GeneralUtil;
 import com.kyc.payments.entity.KycPayment;
 import com.kyc.payments.enums.PaymentStatusEnum;
 import com.kyc.payments.ftp.model.FilePaymentData;
@@ -123,6 +124,7 @@ public interface PaymentMapper {
 
         target.setChannel(catalogService.getChannelDesc(source.getChannel()));
         target.setMethod(catalogService.getPaymentMethodsDesc(source.getPaymentMethod()));
+        target.setCard(GeneralUtil.maskValue(source.getAccount(),"*",4));
         target.setOffice(catalogService.getPaymentOfficeDesc(source.getIdPaymentOffice()));
     }
 }

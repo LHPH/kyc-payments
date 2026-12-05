@@ -68,3 +68,7 @@ kyc-messages:
         code: KYC-PAYMENTS-010
         message: The payment from file cannot be processed
         type: ERROR
+      "011":
+        code: KYC-PAYMENTS-011
+        message: The paid amount is not enough to pay the amount to pay
+        type: ERROR

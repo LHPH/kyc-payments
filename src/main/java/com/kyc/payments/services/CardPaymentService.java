@@ -12,6 +12,7 @@ import com.kyc.payments.enums.CardPaymentProcessorResponseCodeEnum;
 import com.kyc.payments.enums.CustomerPaymentMethodEnum;
 import com.kyc.payments.enums.PaymentStatusEnum;
 import com.kyc.payments.enums.TransactionStatusEnum;
+import com.kyc.payments.helpers.PaymentHelper;
 import com.kyc.payments.mappers.PaymentMapper;
 import com.kyc.payments.processor.model.PaymentProcessorData;
 import com.kyc.payments.repositories.KycCustomerPaymentMethodRepository;
@@ -28,6 +29,7 @@ import java.util.Optional;
 
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_002;
 import static com.kyc.payments.constants.AppConstants.ERROR_CODE_004;
+import static com.kyc.payments.constants.AppConstants.ERROR_CODE_011;
 
 @Slf4j
 @Service
@@ -35,16 +37,25 @@ public class CardPaymentService {
 
     @Autowired
     private PaymentMapper paymentMapper;
+
     @Autowired
     private RecordPaymentService recordPaymentService;
+
     @Autowired
     private KycCustomerPaymentMethodRepository kycCustomerPaymentMethodRepository;
+
     @Autowired
     private BillService billService;
+
     @Autowired
     private UserHandlingService userHandlingService;
+
     @Autowired
     private CreditCardGateway creditCardGateway;
+
+    @Autowired
+    private PaymentHelper paymentHelper;
+
     @Autowired
     private KycMessages kycMessages;
 
@@ -60,11 +71,17 @@ public class CardPaymentService {
             Long idCustomer = userHandlingService.getIdCustomer(user);
 
             log.info("Retrieving customer payment methods from {}", idCustomer);
-            Optional<KycCustomerPaymentMethod> opMethod = kycCustomerPaymentMethodRepository.findByIdCustomerAndIdPaymentMethod(idCustomer,paymentData.getMethod());
+            Optional<KycCustomerPaymentMethod> opMethod = kycCustomerPaymentMethodRepository
+                    .findByIdAndIdCustomer(paymentData.getMethod(),idCustomer)
+                    .filter(method -> Boolean.TRUE.equals(method.getActive()))
+                    .filter(method -> Boolean.TRUE.equals(method.getAuthorize()));
+
             if(opMethod.isPresent()){
 
                 log.info("Retrieve bill data from {}",idCustomer);
                 KycCustomerBillControl billControl = billService.getCustomerBill(paymentData);
+                paymentHelper.checkAmountToPay(paymentData, billControl);
+
                 try {
 
                     String account = opMethod.get().getAccount();

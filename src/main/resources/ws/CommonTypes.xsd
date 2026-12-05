@@ -7,7 +7,7 @@
         <xs:sequence>
             <xs:element name="bill" type="xs:integer" />
             <xs:element name="channel" type="xs:integer" />
-            <xs:element name="method" type="xs:integer" />
+            <xs:element name="method" type="xs:long" />
             <xs:element name="amount" type="xs:double" />
             <xs:element name="motive" type="xs:string" />
             <xs:element name="reference" type="xs:string" />
@@ -40,6 +40,7 @@
             <xs:element name="channel" type="xs:string"/>
             <xs:element name="amount" type="xs:double"/>
             <xs:element name="method" type="xs:string" />
+            <xs:element name="card" type="xs:string" />
             <xs:element name="reference" type="xs:string"/>
             <xs:element name="status" type="cmn:StatusPaymentCategory"/>
             <xs:element name="date" type="xs:dateTime"/>
@@ -58,6 +59,7 @@
 
     <xs:complexType name="CustomerPaymentMethod">
         <xs:sequence>
+            <xs:element name="id" type="xs:long" />
             <xs:element name="method" type="xs:integer" />
             <xs:element name="account" type="xs:string"/>
             <xs:element name="directDebit" type="xs:boolean"/>

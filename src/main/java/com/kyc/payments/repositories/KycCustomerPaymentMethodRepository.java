@@ -13,7 +13,7 @@ public interface KycCustomerPaymentMethodRepository extends JpaRepository<KycCus
     @Query(name = "KycCustomerPaymentMethod.findAllCustomerPaymentMethod")
     List<KycCustomerPaymentMethod> findAllCustomerPaymentMethod(@Param("idCustomer") Long idCustomer);
 
-    Optional<KycCustomerPaymentMethod> findByIdCustomerAndIdPaymentMethod(Long idCustomer, Integer idPaymentMethod);
+    Optional<KycCustomerPaymentMethod> findByIdAndIdCustomer(Long id, Long idCustomer);
 
     @Query(name = "KycCustomerPaymentMethod.findAuthMethodToPay")
     Optional<KycCustomerPaymentMethod> findAuthMethodToPay(@Param("idCustomer") Long idCustomer,

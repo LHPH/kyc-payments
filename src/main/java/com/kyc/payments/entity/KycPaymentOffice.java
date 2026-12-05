@@ -12,6 +12,12 @@ import lombok.Setter;
 @Table(name = "KYC_PAYMENT_OFFICE")
 public class KycPaymentOffice extends BaseCatalog{
 
+    @Column(name = "CODE_OFFICE")
+    private String codeOffice;
+
+    @Column(name = "INTERNAL")
+    private Boolean internal;
+
     @Column(name = "STATUS")
     private Boolean status;
 
