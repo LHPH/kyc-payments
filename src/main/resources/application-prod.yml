@@ -34,7 +34,7 @@ spring:
 
 kyc-config:
   services:
-    kyc-users: ${kyc-config.hostname}:9004
+    kyc-users: ${kyc.config.hostname}:9004
   tcp:
     card-payment-processor:
       host: ${kyc-config.tcp.card-payment-processor.host}
