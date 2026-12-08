@@ -37,8 +37,8 @@ kyc-config:
     kyc-users: ${kyc.config.hostname}:9004
   tcp:
     card-payment-processor:
-      host: ${kyc-config.tcp.card-payment-processor.host}
-      port: ${kyc-config.tcp.card-payment-processor.port}
+      host: ${kyc.config.tcp.card-payment-processor.host}
+      port: ${kyc.config.tcp.card-payment-processor.port}
       timeout: 15000
   ftp:
     payment-agreement:
