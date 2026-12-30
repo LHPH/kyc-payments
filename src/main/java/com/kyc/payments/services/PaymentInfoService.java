@@ -88,13 +88,7 @@ public class PaymentInfoService {
         try{
 
             GetHistoricalPaymentsResponse result = new GetHistoricalPaymentsResponse();
-
             HistoricalPaymentCriteria criteria = req.getCriteria();
-            LocalDateTime dateStart = criteria.getStart().atStartOfDay();
-            LocalDateTime dateFinish = criteria.getFinish().atStartOfDay();
-            Integer numRows = ObjectUtils.getIfNull(criteria.getLimit(),10);
-            StatusPaymentEnum statusPaymentEnum = req.getCriteria().getStatus();
-            Pageable page = PageRequest.of(0, numRows);
 
             List<PaymentRecord> payments;
             switch (user.getUserType()){
